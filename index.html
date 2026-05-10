@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cells &amp; Organisation · Biology Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fbf9f3;
+    --ink: #1a2e1f;
+    --ink-soft: #5a6b58;
+    --moss: #2d5238;
+    --moss-light: #4a7a52;
+    --leaf: #8db86b;
+    --leaf-pale: #d4e5b8;
+    --gold: #c89832;
+    --gold-pale: #f4e8c8;
+    --rust: #b5482a;
+    --rust-pale: #f4d8cc;
+    --teal: #1a7a7a;
+    --teal-pale: #c8e8e8;
+    --line: #d8d2c2;
+    --shadow: 0 1px 2px rgba(26,46,31,0.06), 0 4px 12px rgba(26,46,31,0.04);
+    --radius: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    min-height: 100vh;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(141,184,107,0.08), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(200,152,50,0.04), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .crest {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--moss); background: var(--leaf-pale);
+    padding: 5px 16px; border-radius: 999px; margin-bottom: 16px;
+    font-family: 'Source Serif 4', sans-serif;
+  }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.9rem, 5vw, 2.9rem);
+    font-weight: 900; line-height: 1.05; letter-spacing: -0.02em;
+  }
+  h1 em { font-style: italic; color: var(--moss); font-weight: 700; }
+  .lede { margin-top: 10px; color: var(--ink-soft); font-size: 0.95rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+  .syllabus-box {
+    margin-top: 16px;
+    display: inline-block;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    font-family: 'Source Serif 4', serif;
+  }
+  .syllabus-box strong { color: var(--moss); }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    background: var(--paper); padding: 6px;
+    border: 1px solid var(--line); border-radius: 14px;
+    margin-bottom: 28px; box-shadow: var(--shadow);
+    position: sticky; top: 12px; z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+  .tab {
+    flex: 1; min-width: 100px; padding: 10px 12px;
+    border: none; background: transparent; color: var(--ink-soft);
+    font-family: 'Source Serif 4', serif; font-size: 0.86rem; font-weight: 600;
+    cursor: pointer; border-radius: 8px; transition: all 0.18s; text-align: center;
+  }
+  .tab:hover { color: var(--moss); background: var(--leaf-pale); }
+  .tab.active { background: var(--moss); color: var(--paper); box-shadow: 0 2px 6px rgba(45,82,56,0.25); }
+
+  /* ── Panels ── */
+  .panel { display: none; animation: fadeIn 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform: translateY(0); } }
+
+  /* ── Shared card base ── */
+  .card-base {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+
+  /* ── Learn panel ── */
+  .learn-section { margin-bottom: 28px; }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-weight: 800;
+    color: var(--moss); margin-bottom: 16px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--leaf-pale);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-heading .badge {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--leaf-pale); color: var(--moss);
+    padding: 3px 10px; border-radius: 999px;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  .topic-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px 28px;
+    margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .topic-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    margin-top: 20px; margin-bottom: 8px;
+    color: var(--ink);
+    border-left: 3px solid var(--leaf); padding-left: 10px;
+  }
+  .topic-card h3:first-child { margin-top: 0; }
+  .topic-card p { margin-bottom: 10px; }
+  .topic-card ul, .topic-card ol { margin: 8px 0 10px 22px; }
+  .topic-card li { margin-bottom: 5px; }
+
+  .hierarchy {
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 6px;
+    background: var(--leaf-pale); border-radius: 8px;
+    padding: 14px 20px; margin: 14px 0;
+    font-family: 'Playfair Display', serif; font-size: 1rem;
+  }
+  .hier-item {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 14px;
+    color: var(--moss); font-weight: 700;
+  }
+  .hier-arrow { color: var(--moss); font-size: 1.1rem; font-weight: 700; }
+
+  .cell-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  @media (max-width: 500px) { .cell-grid { grid-template-columns: 1fr; } }
+
+  .cell-col {
+    background: var(--leaf-pale);
+    border-radius: 8px; padding: 14px 16px;
+  }
+  .cell-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; font-weight: 800;
+    color: var(--moss); margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .cell-col ul { margin: 0 0 0 16px; }
+  .cell-col li { margin-bottom: 4px; font-size: 0.92rem; }
+
+  .formula-box {
+    display: block; text-align: center;
+    background: var(--leaf-pale); border-radius: 7px;
+    padding: 10px 16px; margin: 10px 0;
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.05rem; color: var(--moss); font-weight: 700;
+  }
+
+  .practical-box {
+    background: var(--gold-pale); border-left: 3px solid var(--gold);
+    padding: 12px 18px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.9rem;
+  }
+  .practical-box strong { color: var(--gold); }
+
+  .component-table {
+    width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem;
+  }
+  .component-table th {
+    text-align: left; padding: 9px 12px;
+    background: var(--leaf-pale); color: var(--moss);
+    border-bottom: 1px solid var(--line); font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+  .component-table td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .component-table tr:last-child td { border-bottom: none; }
+  .component-table .plant-only {
+    background: rgba(141,184,107,0.08);
+    font-style: italic; color: var(--moss-light);
+  }
+
+  .life-processes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px; margin: 12px 0;
+  }
+  .lp-chip {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; text-align: center;
+  }
+  .lp-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--moss); line-height: 1;
+  }
+  .lp-word { font-size: 0.78rem; color: var(--ink-soft); margin-top: 2px; }
+
+  /* ── Keywords ── */
+  .keyword-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .kw-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow);
+  }
+  .kw-term {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--moss); margin-bottom: 4px;
+  }
+  .kw-def { font-size: 0.88rem; line-height: 1.5; }
+
+  /* ── Flashcards ── */
+  .flash-area { max-width: 580px; margin: 0 auto; }
+  .flash-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 36px;
+    min-height: 220px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: center;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .flash-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(26,46,31,0.08); }
+  .flash-side-label {
+    position: absolute; top: 14px; right: 16px;
+    font-size: 0.7rem; color: var(--ink-soft);
+    letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+  }
+  .flash-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; line-height: 1.4; text-align: center;
+  }
+  .flash-a { font-size: 0.97rem; line-height: 1.65; }
+  .flash-hint { text-align: center; color: var(--ink-soft); font-size: 0.8rem; margin-top: 14px; font-style: italic; }
+  .flash-controls { display: flex; gap: 10px; justify-content: center; margin-top: 18px; align-items: center; }
+  .counter { color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; min-width: 60px; text-align: center; }
+
+  /* ── Buttons ── */
+  .btn {
+    padding: 10px 22px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--paper);
+    color: var(--ink); cursor: pointer;
+    font-family: 'Source Serif 4', serif; font-weight: 600; font-size: 0.88rem;
+    transition: all 0.18s;
+  }
+  .btn:hover { border-color: var(--moss); color: var(--moss); }
+  .btn.primary { background: var(--moss); color: var(--paper); border-color: var(--moss); }
+  .btn.primary:hover { background: var(--moss-light); }
+
+  /* ── Gap fill ── */
+  .gap-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px 24px;
+    margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .gap-q { font-size: 0.97rem; line-height: 1.8; margin-bottom: 6px; }
+  .gap-input {
+    display: inline-block; border: none;
+    border-bottom: 2px solid var(--moss);
+    background: transparent;
+    font-family: 'Source Serif 4', serif; font-size: 0.97rem;
+    color: var(--moss); font-weight: 600;
+    padding: 2px 6px; width: 160px; outline: none;
+    transition: all 0.18s;
+  }
+  .gap-input:focus { border-color: var(--leaf); background: var(--leaf-pale); }
+  .gap-input.right { border-color: var(--teal); background: var(--teal-pale); color: var(--teal); }
+  .gap-input.wrong { border-color: var(--rust); background: var(--rust-pale); color: var(--rust); }
+  .gap-feedback { font-size: 0.83rem; margin-top: 6px; min-height: 16px; }
+
+  /* ── MCQ ── */
+  .mcq-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px 26px;
+    margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .mcq-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; line-height: 1.4;
+  }
+  .mcq-num { color: var(--moss); font-weight: 700; margin-right: 5px; }
+  .mcq-options { display: grid; gap: 8px; }
+  .mcq-opt {
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--paper); cursor: pointer;
+    font-family: 'Source Serif 4', serif; font-size: 0.9rem;
+    text-align: left; transition: all 0.18s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .mcq-opt:hover:not(:disabled) { border-color: var(--moss); background: var(--leaf-pale); }
+  .mcq-opt-letter {
+    width: 22px; height: 22px; border-radius: 5px;
+    background: var(--leaf-pale); color: var(--moss);
+    font-size: 0.75rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .mcq-opt.correct { border-color: var(--teal); background: var(--teal-pale); }
+  .mcq-opt.correct .mcq-opt-letter { background: var(--teal); color: var(--paper); }
+  .mcq-opt.wrong { border-color: var(--rust); background: var(--rust-pale); }
+  .mcq-opt.wrong .mcq-opt-letter { background: var(--rust); color: var(--paper); }
+  .mcq-feedback {
+    margin-top: 12px; padding: 10px 14px; border-radius: 8px;
+    font-size: 0.86rem; line-height: 1.5; display: none;
+  }
+  .mcq-feedback.show { display: block; }
+  .mcq-feedback.correct { background: var(--teal-pale); color: var(--teal); }
+  .mcq-feedback.wrong { background: var(--rust-pale); color: var(--rust); }
+
+  /* ── Progress bar ── */
+  .progress {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 12px 18px;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .progress-bar { flex:1; height:6px; background:var(--leaf-pale); border-radius:999px; overflow:hidden; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,var(--leaf),var(--moss)); width:0%; transition:width 0.3s; }
+  .progress-text { font-size:0.85rem; color:var(--ink-soft); font-weight:600; white-space:nowrap; }
+
+  /* ── Exam section ── */
+  .panel-intro {
+    color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 18px;
+    padding: 12px 16px; background: var(--paper);
+    border: 1px dashed var(--line); border-radius: 8px;
+  }
+
+  /* Part-by-part exam layout */
+  .exam-context {
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem; line-height: 1.6;
+  }
+  .exam-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px 30px;
+    margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .exam-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 16px;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .exam-num { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--moss); }
+  .exam-marks {
+    background: var(--gold-pale); color: var(--gold);
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  }
+  .part-block { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px dashed var(--line); }
+  .part-block:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .part-stem { display: flex; gap: 8px; align-items: baseline; margin-bottom: 10px; }
+  .part-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 800; color: var(--moss);
+    flex-shrink: 0; min-width: 22px;
+  }
+  .part-q { font-size: 1rem; line-height: 1.5; flex: 1; }
+  .part-marks { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; }
+  .part-controls { margin: 10px 0 0; }
+  .reveal-btn {
+    padding: 8px 18px; background: transparent;
+    border: 1px solid var(--moss); color: var(--moss);
+    border-radius: 8px; cursor: pointer;
+    font-family: 'Source Serif 4', serif; font-weight: 600; font-size: 0.85rem;
+    transition: all 0.18s;
+  }
+  .reveal-btn:hover { background: var(--moss); color: var(--paper); }
+  .part-ms { display: none; margin-top: 12px; border-radius: 8px; overflow: hidden; }
+  .part-ms.show { display: block; animation: fadeIn 0.2s ease; }
+  .ms-content {
+    background: var(--leaf-pale); border-left: 3px solid var(--moss);
+    padding: 12px 16px; font-size: 0.9rem; line-height: 1.6;
+  }
+  .ms-content strong { color: var(--moss); }
+  .ms-content .mark { color: var(--gold); font-weight: 700; }
+  .answer-area { margin: 14px 0 0; }
+  .answer-label {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 5px;
+    font-family: 'Source Serif 4', serif;
+  }
+  .answer-textarea {
+    width: 100%; min-height: 100px; padding: 10px 14px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    font-family: 'Source Serif 4', serif; font-size: 0.95rem; color: var(--ink);
+    resize: vertical; outline: none; transition: border-color 0.18s; line-height: 1.6;
+  }
+  .answer-textarea:focus { border-color: var(--moss); background: var(--paper); }
+  .answer-textarea::placeholder { color: var(--ink-soft); opacity: 0.6; }
+
+  /* Self-mark */
+  .self-mark {
+    display: none; padding: 14px 18px;
+    background: var(--gold-pale);
+    border: 1px solid rgba(200,152,50,0.3);
+    border-radius: 0 0 8px 8px;
+  }
+  .self-mark.show { display: block; animation: fadeIn 0.25s ease; }
+  .self-mark-title {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+    font-family: 'Source Serif 4', serif;
+  }
+  .mark-rows { display: flex; flex-direction: column; gap: 7px; }
+  .mark-row { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; }
+  .mark-check {
+    width: 24px; height: 24px; border: 2px solid var(--line); border-radius: 5px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px; background: var(--paper);
+    transition: all 0.18s; font-size: 0.85rem; color: transparent; user-select: none;
+  }
+  .mark-check.checked { background: var(--moss); border-color: var(--moss); color: white; }
+  .mark-label { flex: 1; color: var(--ink); line-height: 1.5; }
+  .mark-pts { font-weight: 700; color: var(--gold); white-space: nowrap; font-size: 0.78rem; padding-top: 2px; }
+  .score-tally {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 10px; padding: 8px 12px;
+    background: var(--paper); border-radius: 8px;
+    border: 1px solid var(--line); font-size: 0.85rem; font-weight: 600;
+  }
+  .tally-label { color: var(--ink-soft); }
+  .tally-score { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--moss); min-width: 50px; }
+  .tally-bar { flex:1; height:6px; background:var(--leaf-pale); border-radius:999px; overflow:hidden; }
+  .tally-fill { height:100%; background:linear-gradient(90deg,var(--leaf),var(--moss)); width:0%; transition:width 0.4s cubic-bezier(.4,0,.2,1); }
+  .question-total {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; background: var(--leaf-pale);
+    border-radius: 8px; margin-top: 18px;
+    font-size: 0.86rem; font-weight: 600;
+  }
+  .qtotal-label { color: var(--ink-soft); }
+  .qtotal-score { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--moss); min-width: 48px; }
+
+  /* Score banner */
+  .exam-total-banner {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 22px;
+    margin-bottom: 20px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .banner-score { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--moss); line-height:1; }
+  .banner-label { color: var(--ink-soft); font-size: 0.82rem; font-weight: 600; margin-top: 2px; }
+  .banner-bar { flex:1; min-width:100px; height:9px; background:var(--leaf-pale); border-radius:999px; overflow:hidden; }
+  .banner-fill { height:100%; background:linear-gradient(90deg,var(--leaf),var(--moss)); width:0%; transition:width 0.5s cubic-bezier(.4,0,.2,1); }
+  .banner-msg { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; }
+
+  @media (max-width: 600px) {
+    .exam-card, .topic-card { padding: 18px; }
+    .tab { min-width: 80px; font-size: 0.8rem; padding: 8px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="crest">ISEB · Common Entrance · 13+ Biology</div>
+  <h1>Cells &amp; <em>Organisation</em></h1>
+  <p class="lede">Focused revision for the Cells &amp; Organisation topic: cell structure, hierarchy of organisation, life processes, microscopy and magnification.</p>
+  <div class="syllabus-box"><strong>Syllabus reference:</strong> ISEB 13+ Biology, page 34 — The Organisation of Living Organisms &amp; Comparing Plant and Animal Cells</div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-panel="learn">📖 Learn</button>
+  <button class="tab" data-panel="keywords">🔑 Keywords</button>
+  <button class="tab" data-panel="flash">🃏 Flashcards</button>
+  <button class="tab" data-panel="gap">✏️ Gap Fill</button>
+  <button class="tab" data-panel="mcq">📝 MCQs</button>
+  <button class="tab" data-panel="exam">🎓 Exam Qs</button>
+</nav>
+
+<!-- ══════════════════ LEARN ══════════════════ -->
+<section class="panel active" id="panel-learn">
+
+  <div class="learn-section">
+    <div class="section-heading">
+      The Organisation of Living Organisms
+      <span class="badge">Spec: Know &amp; Understand</span>
+    </div>
+
+    <div class="topic-card">
+      <h3>The cell — the fundamental unit of life</h3>
+      <p>All living organisms are made of <strong>cells</strong>. A cell is the smallest unit that can carry out all the processes of life on its own. Some organisms consist of just a single cell (e.g. bacteria, Amoeba); others — including humans and flowering plants — are built from trillions of cells working together.</p>
+
+      <h3>The hierarchy of organisation</h3>
+      <p>In multicellular organisms, cells do not work alone. They are organised into increasingly complex levels:</p>
+      <div class="hierarchy">
+        <div class="hier-item">Cells</div>
+        <div class="hier-arrow">→</div>
+        <div class="hier-item">Tissues</div>
+        <div class="hier-arrow">→</div>
+        <div class="hier-item">Organs</div>
+        <div class="hier-arrow">→</div>
+        <div class="hier-item">Systems</div>
+      </div>
+      <ul>
+        <li>A <strong>tissue</strong> is a group of similar cells working together for a particular function (e.g. muscle tissue, palisade mesophyll in a leaf).</li>
+        <li>An <strong>organ</strong> is made of several different tissues working together to perform a specific function (e.g. the heart, the leaf, the stomach).</li>
+        <li>An <strong>organ system</strong> is a group of organs working together (e.g. the digestive system, the circulatory system, the nervous system).</li>
+      </ul>
+      <p>Every level of this hierarchy — from individual cells all the way up to complete organ systems — carries out the seven life processes.</p>
+    </div>
+
+    <div class="topic-card">
+      <h3>The seven life processes (MRSGREN)</h3>
+      <p>All living things — from bacteria to blue whales — carry out these seven processes. Use the mnemonic <strong>MRSGREN</strong>:</p>
+      <div class="life-processes">
+        <div class="lp-chip"><div class="lp-letter">M</div><div class="lp-word">Movement</div></div>
+        <div class="lp-chip"><div class="lp-letter">R</div><div class="lp-word">Respiration</div></div>
+        <div class="lp-chip"><div class="lp-letter">S</div><div class="lp-word">Sensitivity</div></div>
+        <div class="lp-chip"><div class="lp-letter">G</div><div class="lp-word">Growth</div></div>
+        <div class="lp-chip"><div class="lp-letter">R</div><div class="lp-word">Reproduction</div></div>
+        <div class="lp-chip"><div class="lp-letter">E</div><div class="lp-word">Excretion</div></div>
+        <div class="lp-chip"><div class="lp-letter">N</div><div class="lp-word">Nutrition</div></div>
+      </div>
+      <p>Each level of organisation — cells, tissues, organs and systems — shows all seven of these life processes, though some are more obvious at certain levels than others.</p>
+    </div>
+  </div>
+
+  <div class="learn-section">
+    <div class="section-heading">
+      Comparing Plant and Animal Cells
+      <span class="badge">Spec: Recognise &amp; Know</span>
+    </div>
+
+    <div class="topic-card">
+      <h3>Structures shared by animal and plant cells</h3>
+      <p>A typical animal or plant cell contains all four of the following:</p>
+      <table class="component-table">
+        <thead><tr><th>Structure</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Nucleus</strong></td>
+            <td>Controls the cell's activities. Contains the genetic material (DNA) which carries the instructions for making proteins and for cell division.</td>
+          </tr>
+          <tr>
+            <td><strong>Cytoplasm</strong></td>
+            <td>A jelly-like fluid that fills the cell. The site of most chemical reactions, including anaerobic respiration.</td>
+          </tr>
+          <tr>
+            <td><strong>Mitochondria</strong></td>
+            <td>Small sausage-shaped organelles that are the site of <em>aerobic respiration</em> — they release energy from glucose using oxygen.</td>
+          </tr>
+          <tr>
+            <td><strong>Cell surface membrane</strong></td>
+            <td>A thin, flexible layer around the cell. Selectively permeable — controls which substances enter and leave the cell.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Structures found ONLY in plant cells</h3>
+      <table class="component-table">
+        <thead><tr><th>Structure</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr class="plant-only">
+            <td><strong>Cell wall</strong></td>
+            <td>A rigid outer layer made of <em>cellulose</em> that surrounds the cell membrane. Provides structural support and strength; prevents the cell from bursting when it takes in water.</td>
+          </tr>
+          <tr class="plant-only">
+            <td><strong>Vacuole</strong></td>
+            <td>A large, permanent, fluid-filled space in the centre of the cell containing cell sap. Helps keep the cell firm (turgid) and maintains the cell's shape.</td>
+          </tr>
+          <tr class="plant-only">
+            <td><strong>Chloroplasts</strong></td>
+            <td>Green, disc-shaped organelles containing the pigment <em>chlorophyll</em>. The site of <em>photosynthesis</em> — where sunlight is used to make glucose from CO₂ and water. Not present in all plant cells (e.g. absent from root cells).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Quick comparison</h3>
+      <div class="cell-grid">
+        <div class="cell-col">
+          <h4>🐾 Animal cell</h4>
+          <ul>
+            <li>Nucleus ✓</li>
+            <li>Cytoplasm ✓</li>
+            <li>Mitochondria ✓</li>
+            <li>Cell surface membrane ✓</li>
+            <li>Cell wall ✗</li>
+            <li>Vacuole ✗</li>
+            <li>Chloroplasts ✗</li>
+          </ul>
+        </div>
+        <div class="cell-col">
+          <h4>🌿 Plant cell</h4>
+          <ul>
+            <li>Nucleus ✓</li>
+            <li>Cytoplasm ✓</li>
+            <li>Mitochondria ✓</li>
+            <li>Cell surface membrane ✓</li>
+            <li>Cell wall ✓</li>
+            <li>Vacuole ✓</li>
+            <li>Chloroplasts ✓ <em>(often)</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Microscopy and magnification</h3>
+      <p>Cells are far too small to see with the naked eye. A <strong>light microscope</strong> uses glass lenses and visible light to magnify specimens.</p>
+      <p>The total magnification is calculated as:</p>
+      <span class="formula-box">Total magnification = eyepiece lens power × objective lens power</span>
+      <p>For example: a ×10 eyepiece and a ×40 objective gives <strong>×400 total magnification</strong>.</p>
+
+      <h3>Preparing a temporary stained slide</h3>
+      <ol>
+        <li>Place a small sample (e.g. a thin layer of onion epidermis, or a cheek cell swab) onto a clean glass slide.</li>
+        <li>Add one drop of stain — <strong>iodine solution</strong> for plant cells (stains starch blue-black, makes structures visible); <strong>methylene blue</strong> for animal cells (stains the nucleus blue).</li>
+        <li>Lower a coverslip slowly at an angle to avoid trapping air bubbles.</li>
+        <li>Place the slide on the microscope stage and focus using the coarse, then fine, adjustment knob.</li>
+        <li>Record what you see with a labelled, biological drawing.</li>
+      </ol>
+
+      <div class="practical-box">
+        <strong>Practicals you could be asked about:</strong>
+        <ul>
+          <li>Observing and comparing animal and plant cells under a light microscope.</li>
+          <li>Preparing a temporary stained slide of onion epidermis (plant) or cheek cells (animal).</li>
+          <li>Calculating total magnification from eyepiece and objective lens powers.</li>
+          <li>Interpreting and recording observations of how cells are arranged into tissues and organs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ KEYWORDS ══════════════════ -->
+<section class="panel" id="panel-keywords">
+  <div class="panel-intro">All the key terms for the Cells &amp; Organisation topic. Learn the definition of each.</div>
+  <div class="keyword-grid" id="keywordGrid"></div>
+</section>
+
+<!-- ══════════════════ FLASHCARDS ══════════════════ -->
+<section class="panel" id="panel-flash">
+  <div class="panel-intro">Click a card to flip it. Work through the deck to test your recall.</div>
+  <div class="flash-area">
+    <div class="flash-card" id="flashCard" onclick="flipFlash()">
+      <span class="flash-side-label" id="flashSideLabel">Question</span>
+      <div id="flashContent" class="flash-q">Loading…</div>
+    </div>
+    <p class="flash-hint">Click the card to reveal the answer</p>
+    <div class="flash-controls">
+      <button class="btn" onclick="prevFlash()">← Previous</button>
+      <span class="counter" id="flashCounter">1 / 1</span>
+      <button class="btn primary" onclick="nextFlash()">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ GAP FILL ══════════════════ -->
+<section class="panel" id="panel-gap">
+  <div class="panel-intro">Complete each sentence. Press Enter or click "Check All" to mark your answers.</div>
+  <div id="gapList"></div>
+  <div style="text-align:center; margin-top:20px;">
+    <button class="btn primary" onclick="checkAllGaps()">Check All</button>
+    <button class="btn" onclick="resetGaps()" style="margin-left:8px;">Reset</button>
+  </div>
+</section>
+
+<!-- ══════════════════ MCQ ══════════════════ -->
+<section class="panel" id="panel-mcq">
+  <div class="progress">
+    <div class="progress-text">Score: <span id="mcqScore">0</span> / <span id="mcqTotal">0</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="mcqProgress"></div></div>
+  </div>
+  <div id="mcqList"></div>
+</section>
+
+<!-- ══════════════════ EXAM Qs ══════════════════ -->
+<section class="panel" id="panel-exam">
+  <div class="panel-intro">Write your answer for each part, then reveal the mark scheme and tick what you got right.</div>
+  <div class="exam-total-banner">
+    <div>
+      <div class="banner-score"><span id="bannerGot">0</span> / <span id="bannerMax">0</span></div>
+      <div class="banner-label">Marks awarded so far</div>
+    </div>
+    <div class="banner-bar"><div class="banner-fill" id="bannerFill"></div></div>
+    <div class="banner-msg" id="bannerMsg">Tick the mark points you achieved after reading each mark scheme.</div>
+  </div>
+  <div id="examList"></div>
+</section>
+
+</div>
+<script>
+// ══════════════════════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════════════════════
+
+const KEYWORDS = [
+  { term: 'Cell', def: 'The fundamental unit of all living organisms. The smallest unit that can carry out all the life processes independently.' },
+  { term: 'Tissue', def: 'A group of similar cells that work together to perform a particular function (e.g. muscle tissue, palisade mesophyll).' },
+  { term: 'Organ', def: 'A structure made up of different tissues that work together to carry out a specific function (e.g. the heart, the leaf, the stomach).' },
+  { term: 'Organ system', def: 'A group of organs that work together to perform a major body function (e.g. the digestive system, the circulatory system).' },
+  { term: 'Life processes (MRS GREN)', def: 'The seven processes carried out by all living things: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.' },
+  { term: 'Nucleus', def: 'Cell structure that controls the cell\'s activities and contains the genetic material (DNA). Found in both plant and animal cells.' },
+  { term: 'Cytoplasm', def: 'The jelly-like fluid that fills the cell, in which most chemical reactions take place. Found in both plant and animal cells.' },
+  { term: 'Mitochondria', def: 'Organelles that are the site of aerobic respiration — they release energy from glucose. Found in both plant and animal cells.' },
+  { term: 'Cell surface membrane', def: 'The selectively permeable layer around every cell that controls which substances pass in and out. Found in both plant and animal cells.' },
+  { term: 'Cell wall', def: 'A rigid outer layer made of cellulose found only in plant cells. It provides structural support and prevents the cell from bursting.' },
+  { term: 'Vacuole', def: 'A large, permanent, fluid-filled space in plant cells containing cell sap. Helps maintain the shape and firmness (turgidity) of the cell.' },
+  { term: 'Chloroplast', def: 'An organelle found in plant cells (especially in leaves) that contains chlorophyll and is the site of photosynthesis.' },
+  { term: 'Chlorophyll', def: 'The green pigment inside chloroplasts that absorbs light energy for photosynthesis.' },
+  { term: 'Cellulose', def: 'The tough carbohydrate material from which plant cell walls are made, providing rigidity and strength.' },
+  { term: 'Magnification', def: 'How many times larger an image is compared with the actual object. Calculated as: eyepiece lens power × objective lens power.' },
+  { term: 'Light microscope', def: 'An instrument that uses lenses and visible light to magnify specimens so that cells and their structures can be observed.' },
+  { term: 'Stain', def: 'A coloured dye added to a slide preparation to make cell structures more visible under a microscope (e.g. iodine for plant cells, methylene blue for animal cells).' },
+  { term: 'Aerobic respiration', def: 'The chemical process in mitochondria that releases energy from glucose using oxygen: glucose + oxygen → carbon dioxide + water + energy.' },
+  { term: 'Selectively permeable', def: 'Describes a membrane that allows some substances to pass through but not others — a key property of the cell surface membrane.' },
+  { term: 'Turgid', def: 'Describes a plant cell that is firm because it has taken in water and the vacuole is pressing against the cell wall.' }
+];
+
+const FLASH = [
+  { q: 'What is the fundamental unit of all living organisms?', a: 'The cell. All living organisms are made of cells, and the cell is the smallest unit that can carry out all the life processes.' },
+  { q: 'State the hierarchy of organisation in living organisms, in order from smallest to largest.', a: 'Cells → Tissues → Organs → Organ systems.' },
+  { q: 'What is a tissue?', a: 'A group of similar cells working together to perform a particular function (e.g. muscle tissue, palisade mesophyll in leaves).' },
+  { q: 'What is an organ?', a: 'A structure made of several different tissues that work together to carry out a specific function (e.g. the heart, the leaf, the stomach).' },
+  { q: 'Name the seven life processes (MRS GREN).', a: 'Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.' },
+  { q: 'Which four structures are found in BOTH plant and animal cells?', a: 'Nucleus, cytoplasm, mitochondria, and cell surface membrane.' },
+  { q: 'Name THREE structures found in plant cells but NOT in typical animal cells.', a: 'Cell wall, vacuole, and chloroplasts.' },
+  { q: 'What is the function of the nucleus?', a: 'It controls the cell\'s activities and contains the genetic material (DNA), which carries instructions for making proteins and for cell division.' },
+  { q: 'What is the function of the mitochondria?', a: 'They are the site of aerobic respiration — they release energy from glucose using oxygen.' },
+  { q: 'What is the function of the cell surface membrane?', a: 'It is selectively permeable — it controls which substances enter and leave the cell.' },
+  { q: 'What is the function of the cell wall in plant cells?', a: 'It provides structural support and strength (made of cellulose). It prevents the cell from bursting when it absorbs water.' },
+  { q: 'What is the function of the vacuole in plant cells?', a: 'It is filled with cell sap and helps maintain the firmness (turgidity) and shape of the cell.' },
+  { q: 'What is the function of chloroplasts?', a: 'They contain chlorophyll and are the site of photosynthesis — converting light energy into glucose.' },
+  { q: 'What material is the plant cell wall made from?', a: 'Cellulose — a tough carbohydrate that provides rigidity and strength.' },
+  { q: 'How do you calculate the total magnification of a microscope?', a: 'Total magnification = eyepiece lens power × objective lens power. E.g. ×10 eyepiece × ×40 objective = ×400.' },
+  { q: 'A microscope has a ×10 eyepiece and a ×100 objective. What is the total magnification?', a: '10 × 100 = ×1000.' },
+  { q: 'Name a stain used for plant cells and say what it does.', a: 'Iodine solution — it turns the starch in cell walls and starch grains blue-black, making structures visible. (Methylene blue is used for animal cells, staining the nucleus.)' },
+  { q: 'Why must you add a coverslip at an angle when preparing a microscope slide?', a: 'To avoid trapping air bubbles, which would obscure the view of cells.' },
+  { q: 'Give ONE similarity and ONE difference between a plant cell and an animal cell.', a: 'Similarity: both have a nucleus, cytoplasm, mitochondria and cell surface membrane. Difference: plant cells have a cell wall, vacuole and (often) chloroplasts — animal cells do not.' },
+  { q: 'Why do plant cells need both chloroplasts AND mitochondria?', a: 'Chloroplasts make glucose by photosynthesis (during daylight). Mitochondria release energy from glucose by respiration, which is needed all the time — day and night.' },
+  { q: 'What does "selectively permeable" mean?', a: 'It means only certain substances can pass through — the cell surface membrane allows some molecules to cross but blocks others.' },
+  { q: 'Where in a plant would you NOT expect to find chloroplasts, and why?', a: 'In root cells — they are underground and receive no light, so photosynthesis cannot occur there.' }
+];
+
+const GAPS = [
+  { q: 'All living organisms are made of ___1___, which is the fundamental unit of life.', slots: [['cells','cell']] },
+  { q: 'The hierarchy of organisation is: cells → ___1___ → organs → organ systems.', slots: [['tissues','tissue']] },
+  { q: 'A group of similar cells working together is called a ___1___.', slots: [['tissue']] },
+  { q: 'An ___1___ is made of several tissues working together for a specific function.', slots: [['organ']] },
+  { q: 'The seven life processes can be remembered using the mnemonic ___1___ GREN.', slots: [['mrs','MRS']] },
+  { q: 'Excretion, growth and ___1___ are three of the seven life processes.', slots: [['reproduction','nutrition','respiration','sensitivity','movement']] },
+  { q: 'Both plant and animal cells contain a nucleus, cytoplasm, ___1___ and a cell surface membrane.', slots: [['mitochondria','mitochondrion']] },
+  { q: 'The ___1___ controls cell activities and contains the genetic material (DNA).', slots: [['nucleus']] },
+  { q: 'The ___1___ is the site of aerobic respiration in the cell.', slots: [['mitochondria','mitochondrion']] },
+  { q: 'The cell surface membrane is described as ___1___ permeable because it controls what enters and leaves the cell.', slots: [['selectively']] },
+  { q: 'Plant cells have three extra structures not found in animal cells: a cell wall, a ___1___, and chloroplasts.', slots: [['vacuole']] },
+  { q: 'The plant cell wall is made of ___1___, which makes it rigid and strong.', slots: [['cellulose']] },
+  { q: 'Chloroplasts contain the pigment ___1___, which absorbs light for photosynthesis.', slots: [['chlorophyll']] },
+  { q: 'Total magnification = eyepiece lens power ___1___ objective lens power.', slots: [['×','x','multiplied by','times']] },
+  { q: 'A microscope has a ×10 eyepiece and a ×40 objective. The total magnification is ×___1___.', slots: [['400']] },
+  { q: 'When preparing a slide, you add a ___1___ to make cell structures more visible under the microscope.', slots: [['stain']] },
+  { q: 'Iodine solution is a stain used for ___1___ cells; methylene blue is used for animal cells.', slots: [['plant']] },
+  { q: 'The ___1___ in a plant cell is a large, permanent, fluid-filled space that keeps the cell firm.', slots: [['vacuole']] },
+  { q: 'Root cells do not contain chloroplasts because they are underground and receive no ___1___.', slots: [['light','sunlight']] },
+  { q: 'A coverslip is lowered at an angle when making a slide to avoid trapping ___1___ bubbles.', slots: [['air']] }
+];
+
+const MCQS = [
+  {
+    q: 'Which of the following correctly describes the hierarchy of organisation?',
+    opts: ['Tissues → Cells → Organs → Systems', 'Cells → Tissues → Organs → Systems', 'Organs → Tissues → Cells → Systems', 'Cells → Organs → Tissues → Systems'],
+    ans: 1,
+    exp: 'The correct order from smallest to largest is: Cells → Tissues → Organs → Organ systems.'
+  },
+  {
+    q: 'Which structure is found in plant cells but NOT in typical animal cells?',
+    opts: ['Nucleus', 'Mitochondria', 'Cell surface membrane', 'Cell wall'],
+    ans: 3,
+    exp: 'The cell wall (made of cellulose) is unique to plant cells. All the others are found in both plant and animal cells.'
+  },
+  {
+    q: 'What is the function of mitochondria?',
+    opts: ['To carry out photosynthesis', 'To control cell activities', 'To be the site of aerobic respiration', 'To store water and cell sap'],
+    ans: 2,
+    exp: 'Mitochondria are the site of aerobic respiration — the process that releases energy from glucose using oxygen.'
+  },
+  {
+    q: 'Which cell component controls what enters and leaves the cell?',
+    opts: ['Cell wall', 'Nucleus', 'Vacuole', 'Cell surface membrane'],
+    ans: 3,
+    exp: 'The cell surface membrane is selectively permeable — it controls which substances can pass into and out of the cell. The cell wall provides support but does not control what passes through.'
+  },
+  {
+    q: 'A microscope has a ×10 eyepiece and a ×40 objective. What is the total magnification?',
+    opts: ['×50', '×4', '×400', '×1400'],
+    ans: 2,
+    exp: 'Total magnification = eyepiece × objective = 10 × 40 = ×400.'
+  },
+  {
+    q: 'Which of the following is NOT one of the seven life processes?',
+    opts: ['Excretion', 'Sensitivity', 'Digestion', 'Reproduction'],
+    ans: 2,
+    exp: 'The seven life processes are MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition. Digestion is part of nutrition but is not listed as a separate life process.'
+  },
+  {
+    q: 'What is the function of the vacuole in a plant cell?',
+    opts: ['Site of photosynthesis', 'Controls the cell\'s activities', 'Filled with cell sap, helps maintain cell firmness', 'Provides structural support'],
+    ans: 2,
+    exp: 'The vacuole contains cell sap and helps keep the plant cell firm (turgid). The cell wall provides structural support; the chloroplast is the site of photosynthesis; the nucleus controls the cell.'
+  },
+  {
+    q: 'Which stain is typically used when preparing a slide of plant cells?',
+    opts: ['Methylene blue', 'Iodine solution', 'Universal indicator', 'Benedict\'s solution'],
+    ans: 1,
+    exp: 'Iodine solution is commonly used for plant cells (it stains starch blue-black, making structures visible). Methylene blue is used for animal cells such as cheek cells.'
+  },
+  {
+    q: 'Why do root cells not contain chloroplasts?',
+    opts: ['They are too small', 'Roots do not need energy', 'They are underground and receive no light for photosynthesis', 'Root cells are animal cells'],
+    ans: 2,
+    exp: 'Chloroplasts are only needed where photosynthesis occurs. Root cells are underground and receive no light, so photosynthesis cannot take place — they have no need for chloroplasts.'
+  },
+  {
+    q: 'What material makes up the plant cell wall?',
+    opts: ['Chitin', 'Starch', 'Protein', 'Cellulose'],
+    ans: 3,
+    exp: 'Plant cell walls are made of cellulose — a tough structural carbohydrate that gives the wall its rigidity. (Chitin is found in fungal cell walls.)'
+  },
+  {
+    q: 'Which statement about the nucleus is correct?',
+    opts: ['It is found only in plant cells', 'It releases energy from glucose', 'It controls cell activities and contains DNA', 'It absorbs light for photosynthesis'],
+    ans: 2,
+    exp: 'The nucleus controls the cell\'s activities and contains the genetic material (DNA). It is found in both plant and animal cells.'
+  },
+  {
+    q: 'A group of similar cells working together to perform a specific function is called a:',
+    opts: ['System', 'Organ', 'Tissue', 'Organism'],
+    ans: 2,
+    exp: 'A tissue is a group of similar cells working together (e.g. muscle tissue, palisade mesophyll). An organ is made of several tissues, and a system is made of several organs.'
+  },
+  {
+    q: 'Which of the following correctly describes the cell surface membrane?',
+    opts: ['Rigid, made of cellulose, found only in plant cells', 'Selectively permeable, found in all cells, controls entry and exit of substances', 'The site of aerobic respiration', 'Contains chlorophyll and absorbs light energy'],
+    ans: 1,
+    exp: 'The cell surface membrane is selectively permeable and is found in both plant and animal cells. It controls which substances pass in and out of the cell. The description in option A is the cell wall.'
+  },
+  {
+    q: 'To avoid trapping air bubbles when making a microscope slide, you should lower the coverslip:',
+    opts: ['Quickly and flat', 'At an angle, slowly', 'From above, straight down', 'After heating the slide'],
+    ans: 1,
+    exp: 'Lowering the coverslip slowly at an angle allows the liquid to spread gradually, pushing out air rather than trapping it as bubbles which would obscure cells.'
+  },
+  {
+    q: 'Which pair of organelles work together to provide a plant cell with energy?',
+    opts: ['Nucleus and vacuole', 'Chloroplasts and mitochondria', 'Cell wall and cell membrane', 'Vacuole and chloroplasts'],
+    ans: 1,
+    exp: 'Chloroplasts make glucose by photosynthesis (in daylight). Mitochondria then use that glucose in aerobic respiration to release energy for the cell — both day and night.'
+  }
+];
+
+const EXAM_QS = [
+  {
+    n: '1.',
+    context: `<p>The diagram below shows a typical plant cell with several structures labelled.</p>
+      <p style="text-align:center; padding: 14px; background: var(--leaf-pale); border-radius: 8px; font-style: italic; color: var(--ink-soft);">[A labelled diagram of a plant cell with structures A–F marked]</p>`,
+    parts: [
+      {
+        label: 'a',
+        q: 'Name <strong>three</strong> structures that would be present in a plant cell but <strong>not</strong> in a typical animal cell.',
+        marks: 3,
+        ms: `Any three from: cell wall <span class="mark">(1)</span>, vacuole <span class="mark">(1)</span>, chloroplasts <span class="mark">(1)</span>.`
+      },
+      {
+        label: 'b',
+        q: 'State the function of the mitochondria.',
+        marks: 1,
+        ms: `Site of aerobic respiration / releases energy from glucose <span class="mark">(1)</span>.`
+      },
+      {
+        label: 'c',
+        q: 'Explain why the cell wall is important to the plant cell.',
+        marks: 2,
+        ms: `Provides structural support / strength <span class="mark">(1)</span>; prevents the cell from bursting when it takes in water / keeps the cell rigid <span class="mark">(1)</span>. <em>Accept "made of cellulose" only if linked to function.</em>`
+      },
+      {
+        label: 'd',
+        q: 'Name the structure that controls what enters and leaves the cell.',
+        marks: 1,
+        ms: `Cell surface membrane <span class="mark">(1)</span>.`
+      }
+    ]
+  },
+  {
+    n: '2.',
+    context: `<p>A pupil uses a light microscope to observe cheek cells (animal cells) and onion epidermis cells (plant cells).</p>`,
+    parts: [
+      {
+        label: 'a',
+        q: 'The pupil uses a ×10 eyepiece lens and a ×40 objective lens. Calculate the total magnification.',
+        marks: 2,
+        ms: `Total magnification = eyepiece × objective <span class="mark">(1)</span>; = 10 × 40 = ×400 <span class="mark">(1)</span>.`
+      },
+      {
+        label: 'b',
+        q: 'The pupil adds iodine solution to the onion cell slide. State why a stain is used.',
+        marks: 1,
+        ms: `To make cell structures more visible / to add colour so structures can be distinguished under the microscope <span class="mark">(1)</span>.`
+      },
+      {
+        label: 'c',
+        q: 'Describe how the pupil should lower the coverslip onto the slide, and explain why.',
+        marks: 2,
+        ms: `Lower the coverslip slowly at an angle <span class="mark">(1)</span>; to prevent trapping air bubbles, which would obscure the cells <span class="mark">(1)</span>.`
+      },
+      {
+        label: 'd',
+        q: 'State <strong>two</strong> structures that the pupil would see in the onion cell but <strong>not</strong> in the cheek cell.',
+        marks: 2,
+        ms: `Any two from: cell wall <span class="mark">(1)</span>; vacuole <span class="mark">(1)</span>; chloroplasts <span class="mark">(1)</span>. <em>Note: onion cells do not contain chloroplasts (they are not green), so accept cell wall and vacuole only.</em>`
+      }
+    ]
+  },
+  {
+    n: '3.',
+    context: `<p>Living organisms are organised in a hierarchy of increasing complexity.</p>`,
+    parts: [
+      {
+        label: 'a',
+        q: 'State the correct order of the hierarchy of organisation, from the simplest to the most complex level.',
+        marks: 2,
+        ms: `Cells → tissues → organs → (organ) systems <span class="mark">(2)</span>. <em>Award 1 mark if two or three levels are in the correct relative order.</em>`
+      },
+      {
+        label: 'b',
+        q: 'Explain what is meant by the term "tissue", using an example.',
+        marks: 2,
+        ms: `A tissue is a group of similar cells working together to perform a function <span class="mark">(1)</span>; e.g. muscle tissue / palisade mesophyll / nervous tissue (any valid example) <span class="mark">(1)</span>.`
+      },
+      {
+        label: 'c',
+        q: 'Name <strong>four</strong> of the seven life processes.',
+        marks: 2,
+        ms: `Any four from MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition <span class="mark">(2)</span>. <em>Award 1 mark for two or three correct; 2 marks for four or more.</em>`
+      },
+      {
+        label: 'd',
+        q: 'A cell, a tissue and an organ all show the seven life processes. Explain why this is the case.',
+        marks: 2,
+        ms: `All levels of organisation are made up of living cells <span class="mark">(1)</span>; cells carry out all life processes, so any group of cells (tissue or organ) will also show those processes <span class="mark">(1)</span>.`
+      }
+    ]
+  },
+  {
+    n: '4.',
+    context: `<p>The table below shows some structures found in cells. Some boxes have been left blank.</p>
+      <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:0.9rem;">
+        <tr style="background:var(--leaf-pale);"><th style="padding:8px; text-align:left;">Structure</th><th style="padding:8px;">Found in animal cells?</th><th style="padding:8px;">Found in plant cells?</th></tr>
+        <tr><td style="padding:8px;">Nucleus</td><td style="padding:8px;">Yes</td><td style="padding:8px;">Yes</td></tr>
+        <tr><td style="padding:8px;">Cell wall</td><td style="padding:8px;">No</td><td style="padding:8px;"><em>[i]</em></td></tr>
+        <tr><td style="padding:8px;">Mitochondria</td><td style="padding:8px;"><em>[ii]</em></td><td style="padding:8px;">Yes</td></tr>
+        <tr><td style="padding:8px;">Chloroplasts</td><td style="padding:8px;">No</td><td style="padding:8px;"><em>[iii]</em></td></tr>
+        <tr><td style="padding:8px;">Cell surface membrane</td><td style="padding:8px;">Yes</td><td style="padding:8px;"><em>[iv]</em></td></tr>
+      </table>`,
+    parts: [
+      {
+        label: 'a',
+        q: 'Complete the table by filling in boxes [i] to [iv].',
+        marks: 4,
+        ms: `[i] Yes <span class="mark">(1)</span>; [ii] Yes <span class="mark">(1)</span>; [iii] Yes (often) <span class="mark">(1)</span>; [iv] Yes <span class="mark">(1)</span>.`
+      },
+      {
+        label: 'b',
+        q: 'State the function of the vacuole in a plant cell.',
+        marks: 1,
+        ms: `Contains cell sap; helps maintain the firmness / turgidity of the cell / maintains cell shape <span class="mark">(1)</span>.`
+      },
+      {
+        label: 'c',
+        q: 'Explain why chloroplasts contain both chlorophyll and mitochondria.',
+        marks: 2,
+        ms: `Chlorophyll absorbs light energy for photosynthesis to make glucose <span class="mark">(1)</span>; mitochondria use that glucose in aerobic respiration to release energy needed to drive the reactions inside the chloroplast <span class="mark">(1)</span>. <em>Accept any answer linking the two to photosynthesis producing glucose AND mitochondria using glucose for energy.</em>`
+      }
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════════════════════
+//  TAB SWITCHING
+// ══════════════════════════════════════════════════════════════
+document.querySelectorAll('.tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('panel-' + t.dataset.panel).classList.add('active');
+  };
+});
+
+// ══════════════════════════════════════════════════════════════
+//  KEYWORDS
+// ══════════════════════════════════════════════════════════════
+function renderKeywords() {
+  const grid = document.getElementById('keywordGrid');
+  grid.innerHTML = '';
+  KEYWORDS.forEach(k => {
+    const card = document.createElement('div');
+    card.className = 'kw-card';
+    card.innerHTML = `<div class="kw-term">${k.term}</div><div class="kw-def">${k.def}</div>`;
+    grid.appendChild(card);
+  });
+}
+renderKeywords();
+
+// ══════════════════════════════════════════════════════════════
+//  FLASHCARDS
+// ══════════════════════════════════════════════════════════════
+let flashIdx = 0;
+let flashFlipped = false;
+
+function renderFlash() {
+  const card = FLASH[flashIdx];
+  document.getElementById('flashCounter').textContent = `${flashIdx + 1} / ${FLASH.length}`;
+  if (flashFlipped) {
+    document.getElementById('flashSideLabel').textContent = 'Answer';
+    document.getElementById('flashContent').className = 'flash-a';
+    document.getElementById('flashContent').textContent = card.a;
+  } else {
+    document.getElementById('flashSideLabel').textContent = 'Question';
+    document.getElementById('flashContent').className = 'flash-q';
+    document.getElementById('flashContent').textContent = card.q;
+  }
+}
+function flipFlash() { flashFlipped = !flashFlipped; renderFlash(); }
+function nextFlash() { flashIdx = (flashIdx + 1) % FLASH.length; flashFlipped = false; renderFlash(); }
+function prevFlash() { flashIdx = (flashIdx - 1 + FLASH.length) % FLASH.length; flashFlipped = false; renderFlash(); }
+renderFlash();
+
+// ══════════════════════════════════════════════════════════════
+//  GAP FILL
+// ══════════════════════════════════════════════════════════════
+function renderGaps() {
+  const list = document.getElementById('gapList');
+  list.innerHTML = '';
+  GAPS.forEach((g, idx) => {
+    let html = g.q;
+    g.slots.forEach((_, i) => {
+      html = html.replace(`___${i+1}___`, `<input class="gap-input" id="gap-${idx}-${i}" type="text" autocomplete="off">`);
+    });
+    const card = document.createElement('div');
+    card.className = 'gap-card';
+    card.innerHTML = `<div class="gap-q"><strong style="color:var(--moss);">${idx+1}.</strong> ${html}</div><div class="gap-feedback" id="gap-fb-${idx}"></div>`;
+    list.appendChild(card);
+  });
+  document.querySelectorAll('.gap-input').forEach(inp => {
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkAllGaps(); });
+  });
+}
+function checkAllGaps() {
+  GAPS.forEach((g, idx) => {
+    let allRight = true, attempted = false;
+    g.slots.forEach((acceptedList, i) => {
+      const input = document.getElementById(`gap-${idx}-${i}`);
+      if (!input) return;
+      const val = input.value.trim().toLowerCase();
+      if (val) attempted = true;
+      const isRight = acceptedList.map(a => a.toLowerCase()).includes(val);
+      input.classList.remove('right', 'wrong');
+      if (isRight) { input.classList.add('right'); }
+      else { if (val) input.classList.add('wrong'); allRight = false; }
+    });
+    const fb = document.getElementById(`gap-fb-${idx}`);
+    if (!fb) return;
+    if (allRight && attempted) {
+      fb.textContent = '✓ Correct!';
+      fb.style.color = 'var(--teal)';
+    } else if (attempted) {
+      fb.textContent = `Correct answer: ${g.slots.map(s => s[0]).join(', ')}`;
+      fb.style.color = 'var(--rust)';
+    } else {
+      fb.textContent = '';
+    }
+  });
+}
+function resetGaps() {
+  document.querySelectorAll('.gap-input').forEach(i => { i.value = ''; i.classList.remove('right', 'wrong'); });
+  document.querySelectorAll('.gap-feedback').forEach(f => f.textContent = '');
+}
+renderGaps();
+
+// ══════════════════════════════════════════════════════════════
+//  MCQ
+// ══════════════════════════════════════════════════════════════
+let mcqAnswered = new Set();
+let mcqCorrect = 0;
+
+function shuffleArr(a) {
+  const arr = [...a];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderMcqs() {
+  const list = document.getElementById('mcqList');
+  list.innerHTML = '';
+  document.getElementById('mcqTotal').textContent = MCQS.length;
+  MCQS.forEach((m, idx) => {
+    const shuffled = shuffleArr(m.opts.map((o, i) => ({text: o, orig: i})));
+    const letters = ['A','B','C','D'];
+    let optsHtml = '';
+    shuffled.forEach((s, i) => {
+      optsHtml += `<button class="mcq-opt" data-q="${idx}" data-orig="${s.orig}"><span class="mcq-opt-letter">${letters[i]}</span><span>${s.text}</span></button>`;
+    });
+    const card = document.createElement('div');
+    card.className = 'mcq-card';
+    card.innerHTML = `<div class="mcq-q"><span class="mcq-num">Q${idx+1}.</span>${m.q}</div><div class="mcq-options">${optsHtml}</div><div class="mcq-feedback" id="mcq-fb-${idx}"></div>`;
+    list.appendChild(card);
+  });
+  document.querySelectorAll('.mcq-opt').forEach(btn => { btn.onclick = () => answerMcq(btn); });
+}
+function answerMcq(btn) {
+  const qIdx = parseInt(btn.dataset.q);
+  if (mcqAnswered.has(qIdx)) return;
+  mcqAnswered.add(qIdx);
+  const orig = parseInt(btn.dataset.orig);
+  const m = MCQS[qIdx];
+  document.querySelectorAll(`.mcq-opt[data-q="${qIdx}"]`).forEach(b => {
+    b.disabled = true;
+    if (parseInt(b.dataset.orig) === m.ans) b.classList.add('correct');
+  });
+  const fb = document.getElementById(`mcq-fb-${qIdx}`);
+  fb.classList.add('show');
+  if (orig === m.ans) {
+    mcqCorrect++;
+    fb.classList.add('correct');
+    fb.innerHTML = `<strong>✓ Correct.</strong> ${m.exp}`;
+  } else {
+    btn.classList.add('wrong');
+    fb.classList.add('wrong');
+    fb.innerHTML = `<strong>✗ Not quite.</strong> ${m.exp}`;
+  }
+  document.getElementById('mcqScore').textContent = mcqCorrect;
+  document.getElementById('mcqProgress').style.width = (mcqAnswered.size / MCQS.length * 100) + '%';
+}
+renderMcqs();
+
+// ══════════════════════════════════════════════════════════════
+//  EXAM Qs
+// ══════════════════════════════════════════════════════════════
+let examGot = 0;
+let examMax = 0;
+const markState = {};
+
+function updateBanner() {
+  document.getElementById('bannerGot').textContent = examGot;
+  document.getElementById('bannerMax').textContent = examMax;
+  const pct = examMax === 0 ? 0 : Math.round((examGot / examMax) * 100);
+  document.getElementById('bannerFill').style.width = pct + '%';
+  const msgs = [
+    [90, 'Excellent — scholarship standard! 🏆'],
+    [70, 'Strong performance — well above the CE pass mark.'],
+    [50, 'Good effort — review any points you missed.'],
+    [1,  'Keep going — tick each mark point you earned.'],
+    [0,  'Tick the mark points you achieved after reading each mark scheme.']
+  ];
+  document.getElementById('bannerMsg').textContent = msgs.find(([t]) => pct >= t)[1];
+}
+
+function parseMsPoints(msHtml) {
+  const points = [];
+  const tmp = document.createElement('div');
+  tmp.innerHTML = msHtml;
+  let current = '';
+  let currentPts = 0;
+  function flush() {
+    if (currentPts > 0) {
+      let text = current.trim().replace(/^[;\s]+/, '').trim();
+      if (text.length > 0) text = text.charAt(0).toUpperCase() + text.slice(1);
+      points.push({ html: text, pts: currentPts });
+      current = ''; currentPts = 0;
+    }
+  }
+  tmp.childNodes.forEach(node => {
+    if (node.nodeType === 3) {
+      current += node.textContent;
+    } else if (node.nodeType === 1) {
+      if (node.classList && node.classList.contains('mark')) {
+        const m = node.textContent.match(/\d+/);
+        current += node.outerHTML;
+        currentPts = m ? parseInt(m[0]) : 1;
+        flush();
+      } else {
+        current += node.outerHTML;
+      }
+    }
+  });
+  if (current.trim() && points.length > 0) points[points.length - 1].html += ' ' + current.trim();
+  if (!points.length) points.push({ html: msHtml, pts: 1 });
+  return points;
+}
+
+function renderExam() {
+  const list = document.getElementById('examList');
+  list.innerHTML = '';
+  EXAM_QS.forEach((e, qIdx) => {
+    markState[qIdx] = {};
+    const totalMarks = e.parts.reduce((s, p) => s + p.marks, 0);
+    examMax += totalMarks;
+    const card = document.createElement('div');
+    card.className = 'exam-card';
+    let html = `
+      <div class="exam-header">
+        <span class="exam-num">Question ${e.n}</span>
+        <span class="exam-marks">${totalMarks} mark${totalMarks === 1 ? '' : 's'}</span>
+      </div>`;
+    if (e.context) html += `<div class="exam-context">${e.context}</div>`;
+    e.parts.forEach((part, pIdx) => {
+      markState[qIdx][pIdx] = {};
+      const points = parseMsPoints(part.ms);
+      let tickRows = '';
+      points.forEach((pt, ptIdx) => {
+        markState[qIdx][pIdx][ptIdx] = false;
+        tickRows += `
+          <div class="mark-row">
+            <div class="mark-check" id="mc-${qIdx}-${pIdx}-${ptIdx}" onclick="toggleMark(${qIdx},${pIdx},${ptIdx},${pt.pts})" title="Click to award">✓</div>
+            <div class="mark-label">${pt.html}</div>
+            <div class="mark-pts">+${pt.pts}</div>
+          </div>`;
+      });
+      html += `
+        <div class="part-block">
+          <div class="part-stem">
+            <span class="part-label">${part.label})</span>
+            <span class="part-q">${part.q} <em class="part-marks">(${part.marks} mark${part.marks===1?'':'s'})</em></span>
+          </div>
+          <div class="answer-area">
+            <div class="answer-label">Your answer</div>
+            <textarea class="answer-textarea" id="ans-${qIdx}-${pIdx}" placeholder="Write your answer here…" rows="3"></textarea>
+          </div>
+          <div class="part-controls">
+            <button class="reveal-btn" id="reveal-${qIdx}-${pIdx}" onclick="togglePartMs(${qIdx},${pIdx})">Show mark scheme</button>
+          </div>
+          <div class="part-ms" id="ms-${qIdx}-${pIdx}">
+            <div class="ms-content">${part.ms}</div>
+            <div class="self-mark show">
+              <div class="self-mark-title">✏️ Tick each point you got right</div>
+              <div class="mark-rows">${tickRows}</div>
+              <div class="score-tally">
+                <span class="tally-label">Part ${part.label}:</span>
+                <span class="tally-score" id="tally-${qIdx}-${pIdx}">0 / ${part.marks}</span>
+                <div class="tally-bar"><div class="tally-fill" id="tally-fill-${qIdx}-${pIdx}"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    });
+    html += `
+      <div class="question-total">
+        <span class="qtotal-label">Question ${e.n} total:</span>
+        <span class="qtotal-score" id="qscore-${qIdx}">0 / ${totalMarks}</span>
+        <div class="tally-bar" style="flex:1;"><div class="tally-fill" id="qfill-${qIdx}"></div></div>
+      </div>`;
+    card.innerHTML = html;
+    list.appendChild(card);
+  });
+  updateBanner();
+}
+
+function togglePartMs(qIdx, pIdx) {
+  const ms = document.getElementById(`ms-${qIdx}-${pIdx}`);
+  const btn = document.getElementById(`reveal-${qIdx}-${pIdx}`);
+  if (ms.classList.contains('show')) {
+    ms.classList.remove('show');
+    btn.textContent = 'Show mark scheme';
+  } else {
+    ms.classList.add('show');
+    btn.textContent = 'Hide mark scheme';
+    setTimeout(() => ms.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
+  }
+}
+
+function toggleMark(qIdx, pIdx, ptIdx, pts) {
+  const box = document.getElementById(`mc-${qIdx}-${pIdx}-${ptIdx}`);
+  const wasChecked = markState[qIdx][pIdx][ptIdx];
+  markState[qIdx][pIdx][ptIdx] = !wasChecked;
+  if (wasChecked) { box.classList.remove('checked'); examGot = Math.max(0, examGot - pts); }
+  else { box.classList.add('checked'); examGot += pts; }
+
+  const part = EXAM_QS[qIdx].parts[pIdx];
+  const points = parseMsPoints(part.ms);
+  let partGot = 0;
+  points.forEach((pt, i) => { if (markState[qIdx][pIdx][i]) partGot += pt.pts; });
+  document.getElementById(`tally-${qIdx}-${pIdx}`).textContent = `${partGot} / ${part.marks}`;
+  document.getElementById(`tally-fill-${qIdx}-${pIdx}`).style.width = (part.marks === 0 ? 0 : Math.round(partGot / part.marks * 100)) + '%';
+
+  const e = EXAM_QS[qIdx];
+  const qMax = e.parts.reduce((s, p) => s + p.marks, 0);
+  let qGot = 0;
+  e.parts.forEach((p, pi) => {
+    parseMsPoints(p.ms).forEach((pt, ptI) => { if (markState[qIdx][pi][ptI]) qGot += pt.pts; });
+  });
+  document.getElementById(`qscore-${qIdx}`).textContent = `${qGot} / ${qMax}`;
+  document.getElementById(`qfill-${qIdx}`).style.width = (qMax === 0 ? 0 : Math.round(qGot / qMax * 100)) + '%';
+  updateBanner();
+}
+
+renderExam();
+</script>
+</body>
+</html>
